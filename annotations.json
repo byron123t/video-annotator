@@ -1,0 +1,194 @@
+[
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/004a7f7e-9e83-431f-bc98-859cf9024e93.mp4",
+    "c_range": "2.86-8.27",
+    "motion_type": "ego-motion",
+    "user_prompt": "where does the person end up placing the pot lid that they grabbed? (respective/relative to the stove?)",
+    "ground_truth": "This appears to be a well kept modern home kitchen. I spot a wooden countertop, a steel gas stove, a small red pot, and a dutch oven. The person grabbed the pot lid from the pot on the lit stove, the lid went out of frame, the person looked and moved left, and then placed the lid in the drawer to the left of the stove.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/004a7f7e-9e83-431f-bc98-859cf9024e93.mp4",
+    "c_range": "23.63-29.08",
+    "motion_type": "ego-motion",
+    "user_prompt": "Which direction does the fridge door swing open? Why does the person push the other door?",
+    "ground_truth": "The person is in a kitchen staring at a recipe on a countertop. There is a white fridge to the left of a microwave and the countertop. The fridge door swings out to the left. As such, the person first closes the door to the left of the fridge door to ensure there is space to open the fridge.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/004a7f7e-9e83-431f-bc98-859cf9024e93.mp4",
+    "c_range": "78.53-84.68",
+    "motion_type": "ego-motion",
+    "user_prompt": "where does the person move to dump the bowl of peas?",
+    "ground_truth": "They are in a nice kitchen, with a white tile floor and a wooden countertop. The person grabbed the bowl of peas on the left counter, and proceeded to bring it to the pot (a dutch oven) with the boiling stew on the right counter. They dump the peas and scoop out the remainders.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/004a7f7e-9e83-431f-bc98-859cf9024e93.mp4",
+    "c_range": "158.71-165.12",
+    "motion_type": "ego-motion",
+    "user_prompt": "What are they doing with the yogurt?",
+    "ground_truth": "The person is in a nice modern home kitchen with many amenities like a kettle and wooden counter. They are picking up the yogurt and the spoon, tilting it to face the measuring cup to the right, and scooping out the yogurt to measure how much to use.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/00b9a0de-c59e-49cb-a127-6081e2fb8c8e.mp4",
+    "c_range": "0.00-10.80",
+    "motion_type": "ego-motion",
+    "user_prompt": "How is the painter painting?",
+    "ground_truth": "The person is painting in what appears to be their home by their table. The painter is painting using brown paint and a moderately thin paintbrush to paint the middle person's hair. They are painting with individual short strokes moving diagonally up and to the right.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/00b9a0de-c59e-49cb-a127-6081e2fb8c8e.mp4",
+    "c_range": "20.26-27.54",
+    "motion_type": "ego-motion",
+    "user_prompt": "what is the artist doing with their brush?",
+    "ground_truth": "It appears to be nighttime and the artist is painting in lamplight in their dining room. The artist is swirling their paint brush clockwise on the palette to test the color that they are using to paint with. They are dipping back and forth between the paint and the palette workspace.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/00b9a0de-c59e-49cb-a127-6081e2fb8c8e.mp4",
+    "c_range": "75.66-82.08",
+    "motion_type": "ego-motion",
+    "user_prompt": "Why did the person look up?",
+    "ground_truth": "The person is painting in the evening in the light of their dining room. They looked up to check their drawing reference on the tablet. They looked up, tapped the display to wake it, and then looked back down at their work.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/01a144a5-24d2-4a5a-af01-1f318d674bed.mp4",
+    "c_range": "31.43-35.97",
+    "motion_type": "ego-motion",
+    "user_prompt": "Where does the player move the 3|8 domino on the right to?",
+    "ground_truth": "The scene appears to be an egocentric camera view of two people playing dominoes together on a square wooden table. The player picks up the 3|8 domino with their right hand, flip it vertically, and then place it to the left of the 3|2 domino. They also pick up the 11|0 domino with their left hand to make space for the 3|8 domino.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/01a144a5-24d2-4a5a-af01-1f318d674bed.mp4",
+    "c_range": "137.69-146.72",
+    "motion_type": "ego-motion",
+    "user_prompt": "What is the person doing in this clip?",
+    "ground_truth": "There are two people in the scene, one across the table, and the person filming. It appears to be a dining room next to a kitchen on the right. They are playing dominos. They pause to pick up the water bottle on the right to take a sip. They tilt their head up and drink from the bottle which is out of frame, but you can see their right hand holding the water bottle. They set it back down after a couple seconds in the same spot.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/01e9637c-d3cd-4679-baa1-5c3846c28b39.mp4",
+    "c_range": "0.14-3.47",
+    "motion_type": "ego-motion",
+    "user_prompt": "What direction is the mechanic turning the screw?",
+    "ground_truth": "This appears to be a first person view of a mechanic in a car garage. The mechanic is turning the screwdriver counterclockwise to unscrew the screw on the wheel. You can tell because the thumb on top of the screwdriver is moving from right to left.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/01e9637c-d3cd-4679-baa1-5c3846c28b39.mp4",
+    "c_range": "20.80-30.79",
+    "motion_type": "ego-motion",
+    "user_prompt": "Describe the motion of the tire.",
+    "ground_truth": "The man is in a vehicle workshop and appears to be a mechanic of sorts who is navigating a cluttered workspace. The man is rolling the tire forward as they walk through the car shop. The tire is rolling clockwise and keeping pace with the camera man. At the end, the man stops the tire with both hands, flips it horizontally, moving it left in front of the tire standing against the wall. He leans it forward and rests it on the tire.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/01e9637c-d3cd-4679-baa1-5c3846c28b39.mp4",
+    "c_range": "137.56-150.00",
+    "motion_type": "ego-motion",
+    "user_prompt": "Why does the man slow down in the middle of the video?",
+    "ground_truth": "The mechanic is in a car shop with a black tire. He moves through from one end of the shop to the other and passes a parked car along the way. He is trying to roll the tire through the car garage. He slows down to turn and navigate through some obstacles (carts, drawers, pillars). He then turns right, turns left, and slowly rolls the tire between the cart on the left and the pillar on the right with little room to navigate. This is the reason why he slows down.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/01e9637c-d3cd-4679-baa1-5c3846c28b39.mp4",
+    "c_range": "150.02-153.76",
+    "motion_type": "ego-motion",
+    "user_prompt": "Describe what the person is doing in this scene.",
+    "ground_truth": "The scene is a mechanic's shop, and the person is staring down at a few tires and some crates and other containers. The person is in a car garage shop. He is trying to rest a tire against an orange pressurized container beside another tire already resting against it. He grabs and moves the plastic milk crate to the left to make space for the tire.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/02d50791-cf0b-4fe5-8c32-bfb6480fd96e.mp4",
+    "c_range": "1.45-8.13",
+    "motion_type": "ego-motion",
+    "user_prompt": "What is going on in this video?",
+    "ground_truth": "The person is exercising on a pink yoga mat in a studio with wooden flooring. This person is wearing a smart watch. They begin by running in place, as you can see their feet shuffling Then side stepping to the right, crounching down, and touching the floor with their right hand. Then they get back up and hustle back to the left until they reach the yoga mat. They get down and perform a burpee, and the camera angle becomes upside down briefly.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/02d50791-cf0b-4fe5-8c32-bfb6480fd96e.mp4",
+    "c_range": "32.32-41.35",
+    "motion_type": "ego-motion",
+    "user_prompt": "What did the person just do?",
+    "ground_truth": "This person appears to be in a studio or gym with a pink yoga mat having just finished some exercises. She took a quick glance at their smart watch on her left wrist. Then, she moves her left hand out in a motion to check her watch more closely. She puts her arm back down, and then proceeds to move both of her arms up to her face in order to fix her glasses or headwear.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/02d50791-cf0b-4fe5-8c32-bfb6480fd96e.mp4",
+    "c_range": "117.31-129.51",
+    "motion_type": "ego-motion",
+    "user_prompt": "What is the exercise the person is performing? Give detailed descriptions of the motions as well.",
+    "ground_truth": "The scene is an exercise room of an apartment with a pink yoga mat. The person is doing mountain climbers. They start by getting down on the yoga mat. They put their hands out on the mat to support themselves. They put both hands out at roughly the same time with the right hand outstretched further in front, then adjust their left hand to be level with their right hand. They begin exercising, and slowly look down at their feet and legs. The camera is upside down, and they are watching as they lift one leg after another to do the mountain climbers. The legs appear to be moving up one after another in the bottom of the frame, due to the fact that the camera and viewpoint of the person is upside down.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/03a85256-4c3b-4fad-b04b-e7e9e87723e5.mp4",
+    "c_range": "0.13-4.00",
+    "motion_type": "ego-motion",
+    "user_prompt": "What motion is the person making with their tool?",
+    "ground_truth": "This is taking place outdoors on a scaffold where the worker is working on an installation in a building's wall. They are applying cement to the wall with downwards strokes. They make 3 strokes, with the first being downward and slightly to the right. They then rotate their tool left 90 degrees, seemingly in preparation for the next task.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/03a85256-4c3b-4fad-b04b-e7e9e87723e5.mp4",
+    "c_range": "15.96-19.73",
+    "motion_type": "ego-motion",
+    "user_prompt": "How many taps does the worker make with their tool on the installation they are fixing?",
+    "ground_truth": "The worker is outside on a scaffold working on a building's wall. The worker makes roughly 7 or 8 downward taps in rapid succession. These taps are hitting the box inside the wall in the top right corner.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/03d3ef0c-d3ab-4e97-bf8a-8deaae03f265.mp4",
+    "c_range": "10.93-25.74",
+    "motion_type": "ego-motion",
+    "user_prompt": "What is the painter doing in this clip?",
+    "ground_truth": "They are indoors in a tarped room working on a painting home improvement project. They are trying to get the remaining paint in their large silver tray into the small bucket. They lift up the tray with both hands, adjust the tray and bucket to be aligned, and then proceed to pour by tilting the tray. The paint is slowly flowing, so the man takes his brush and tries to scoop out the remaining paint by putting their brush in the left-most corner of the tray, and brushing upwards and to the right. They successfully brush out paint into the bucket.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/03d3ef0c-d3ab-4e97-bf8a-8deaae03f265.mp4",
+    "c_range": "105.17-117.40",
+    "motion_type": "ego-motion",
+    "user_prompt": "How are they painting the object in the scene?",
+    "ground_truth": "The scene looks like a messy room that is being painted with many buckets of paint, painting supplies, a fan, and a tray. The man appears to be painting a patterned object in the gray tray with strokes from left to right. They repeatedly flick the paintbrush on the rim of the bucket containing tan paint. They are holding with their left hand. It is positioned down and to the left of the object from their point of view.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/03d3ef0c-d3ab-4e97-bf8a-8deaae03f265.mp4",
+    "c_range": "139.71-146.01",
+    "motion_type": "ego-motion",
+    "user_prompt": "Describe the motion in the scene.",
+    "ground_truth": "The person is in a hallway in a house with tarps all over the floor. There is a fan, a black work bag, and a white boombox. The person bends down to pick up their thermos. In doing so, they pass their paint brush to their left hand holding the bucket. They pick up the thermos from the top with their right hand, stand back up, and turns slightly to the right. They bring the thermos to chest height, slide up the thermos cover with their index finger, and bring the thermos up to take a sip. The base of the thermos rises up as they tilt the thermos up to drink from it. Finally, they bring the thermos back down to chest height after finishing.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/04cb38bb-7845-4e52-ab02-283ba0065060.mp4",
+    "c_range": "120.77-131.30",
+    "motion_type": "ego-motion",
+    "user_prompt": "What is happening in this scene?",
+    "ground_truth": "The toddler is practicing cursive penmanship on a worksheet. They are working at a desk with a smartphone and a lamp in what is likely their home. They are writing slowly in the bottom right of the workbook.",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/04cb38bb-7845-4e52-ab02-283ba0065060.mp4",
+    "c_range": "120.77-131.30",
+    "motion_type": "general-motion",
+    "user_prompt": "What is happening in this scene? Focus on the objects in motion. Particularly what happens in the bottom right of the screen.",
+    "ground_truth": "The scene takes place in a home at a work desk with a hole, a lamp, and a smartphone. There is a toddler practicing cursive penmanship on a worksheet. They are writing slowly in the bottom right of the workbook. The child's mother reaches out her hand from the right of the frame and grabs the toddler's",
+    "dataset": "EgoSchema"
+  },
+  {
+    "video_path": "/mnt/e/research/vflm_data/EgoSchema/0cc7be43-e62a-4cb4-bde0-03ebdd53088e.mp4",
+    "c_range": "13.45-23.76",
+    "motion_type": "ego-motion",
+    "user_prompt": "Describe what this guy is doing",
+    "ground_truth": "He is working construction in someone's backyard. He squats down and then uses his left hand to slide the wooden block under the iron support and to the right. This is to allow space for him to flip the block with his right hand. He places it back on the ground and slides it back under the support in the same spot. Then he grabs the smaller concrete square slab to the right of it. He moves it left and places it on top of the wooden block and under the bar. Then he realizes that the brick doesn't fit, so he grabs another slab from the top right corner and slides it on the wooden block.",
+    "dataset": "EgoSchema"
+  }
+]

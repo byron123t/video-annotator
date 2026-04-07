@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/e/research/vflm_data/**)",
+      "Bash(python3:*)",
+      "Bash(pip install:*)",
+      "Bash(git -C /mnt/c/Users/btang/Desktop/github/telegram/sandbox/vflm_goldenset log --all --oneline)"
+    ]
+  }
+}

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VFLM Annotator</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --dim: #484f58;
+  --blue: #58a6ff;
+  --green: #3fb950;
+  --orange: #f0883e;
+  --red: #f85149;
+  --purple: #bc8cff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Consolas', 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+#header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+#header .title { color: var(--blue); font-weight: bold; font-size: 14px; }
+#progress-text { color: var(--muted); font-size: 12px; flex: 1; }
+#status-msg {
+  font-size: 12px;
+  color: var(--green);
+  min-width: 180px;
+  text-align: right;
+  transition: opacity 0.4s;
+}
+.nav-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.nav-btn:hover { background: var(--border); }
+.nav-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* ── Main layout ─────────────────────────────────────── */
+#main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Video panel ─────────────────────────────────────── */
+#video-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #010409;
+  min-width: 0;
+}
+
+#video-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#player {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#video-overlay {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  pointer-events: none;
+}
+
+/* ── Timeline ────────────────────────────────────────── */
+#timeline-area {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 8px 12px 6px;
+  flex-shrink: 0;
+}
+
+#timeline {
+  position: relative;
+  height: 8px;
+  background: var(--surface2);
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+#tl-played {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--blue);
+  border-radius: 4px;
+  pointer-events: none;
+}
+#tl-clip {
+  position: absolute;
+  top: 0; bottom: 0;
+  background: rgba(63, 185, 80, 0.35);
+  pointer-events: none;
+}
+.tl-marker {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+#marker-s { background: var(--green); display: none; }
+#marker-e { background: var(--red); display: none; }
+#tl-thumb {
+  position: absolute;
+  top: -3px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+
+#time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+#clip-range-text { color: var(--orange); }
+
+/* ── Shortcut bar ────────────────────────────────────── */
+#shortcut-bar {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 5px 12px;
+  display: flex;
+  gap: 18px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+#shortcut-bar span { font-size: 10px; color: var(--dim); }
+kbd {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0px 4px;
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ── Side panel ──────────────────────────────────────── */
+#side-panel {
+  width: 330px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Video info ──────────────────────────────────────── */
+#video-info {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3px;
+}
+.info-row .label { color: var(--muted); font-size: 11px; flex-shrink: 0; }
+.info-row .val {
+  color: var(--text);
+  font-size: 11px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 210px;
+}
+#info-dataset { color: var(--blue); }
+
+/* ── Annotation form ─────────────────────────────────── */
+#form-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.form-group { margin-bottom: 8px; }
+.form-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.form-group label .hint { color: var(--green); }
+
+#range-display {
+  font-size: 12px;
+  color: var(--orange);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  letter-spacing: 0.5px;
+}
+#range-display.set { border-color: var(--green); color: var(--green); }
+
+input[type="text"], textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 4px;
+  outline: none;
+  resize: none;
+  transition: border-color 0.15s;
+}
+input[type="text"]:focus, textarea:focus { border-color: var(--blue); }
+
+#motion-input.ego  { color: var(--orange); border-color: var(--orange); }
+#motion-input.gen  { color: var(--blue);   border-color: var(--blue); }
+
+#save-btn {
+  width: 100%;
+  padding: 7px;
+  background: #238636;
+  border: none;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#save-btn:hover:not(:disabled) { background: #2ea043; }
+#save-btn:disabled { background: var(--surface2); color: var(--dim); cursor: default; }
+
+/* ── Clips list ──────────────────────────────────────── */
+#clips-section {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+#clips-header {
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#clips-header span { color: var(--text); }
+#undo-btn {
+  font-size: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  padding: 1px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+}
+#undo-btn:hover { color: var(--red); border-color: var(--red); }
+
+#clips-list { padding: 8px; flex: 1; }
+
+.clip-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.clip-card:last-child { margin-bottom: 0; }
+.clip-range { color: var(--green); font-family: monospace; }
+.clip-motion-ego { color: var(--orange); }
+.clip-motion-gen { color: var(--blue); }
+.clip-prompt { color: var(--text); margin-top: 2px; }
+.clip-gt { color: var(--muted); }
+
+/* ── Video list modal ────────────────────────────────── */
+#jump-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+}
+#jump-overlay.open { display: flex; }
+#jump-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 500px;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#jump-search {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+#jump-search input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 4px;
+  outline: none;
+}
+#jump-search input:focus { border-color: var(--blue); }
+#jump-results { overflow-y: auto; padding: 6px; }
+.jump-item {
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.jump-item:hover, .jump-item.active { background: var(--surface2); }
+.jump-item .ji-name { color: var(--text); font-size: 12px; }
+.jump-item .ji-badge {
+  font-size: 10px;
+  background: var(--surface2);
+  padding: 1px 6px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.jump-item .ji-badge.has-clips { background: #1a3a1a; color: var(--green); }
+.jump-item .ji-dataset { font-size: 10px; color: var(--muted); margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────── -->
+<div id="header">
+  <span class="title">VFLM Annotator</span>
+  <span id="progress-text">Loading...</span>
+  <button class="nav-btn" id="prev-btn" disabled>← prev</button>
+  <button class="nav-btn" id="next-btn" disabled>next →</button>
+  <button class="nav-btn" id="jump-btn">jump (j)</button>
+  <span id="status-msg"></span>
+</div>
+
+<!-- ── Main ───────────────────────────────────────── -->
+<div id="main">
+
+  <!-- Video panel -->
+  <div id="video-panel">
+    <div id="video-wrap">
+      <video id="player" preload="metadata" disablePictureInPicture></video>
+      <div id="video-overlay">no video loaded</div>
+    </div>
+
+    <div id="timeline-area">
+      <div id="timeline">
+        <div id="tl-played"></div>
+        <div id="tl-clip"></div>
+        <div id="marker-s" class="tl-marker"></div>
+        <div id="marker-e" class="tl-marker"></div>
+        <div id="tl-thumb"></div>
+      </div>
+      <div id="time-row">
+        <span id="time-current">0:00.0</span>
+        <span id="clip-range-text">no clip marked</span>
+        <span id="time-total">0:00.0</span>
+      </div>
+    </div>
+
+    <div id="shortcut-bar">
+      <span><kbd>space</kbd> play/pause</span>
+      <span><kbd>i</kbd> mark in</span>
+      <span><kbd>o</kbd> mark out</span>
+      <span><kbd>←→</kbd> ±5s</span>
+      <span><kbd>shift+←→</kbd> ±30s</span>
+      <span><kbd>n/p</kbd> next/prev video</span>
+      <span><kbd>j</kbd> jump to video</span>
+      <span><kbd>u</kbd> undo last clip</span>
+      <span><kbd>`</kbd> blur / back to player</span>
+    </div>
+  </div>
+
+  <!-- Side panel -->
+  <div id="side-panel">
+
+    <!-- Video info -->
+    <div id="video-info">
+      <div class="info-row"><span class="label">Dataset</span><span class="val" id="info-dataset">—</span></div>
+      <div class="info-row"><span class="label">File</span><span class="val" id="info-filename" title="">—</span></div>
+      <div class="info-row"><span class="label">Video #</span><span class="val" id="info-progress">—</span></div>
+    </div>
+
+    <!-- Annotation form -->
+    <div id="form-section">
+
+      <div class="form-group">
+        <label>Clip Range</label>
+        <div id="range-display">— press i then o while watching</div>
+      </div>
+
+      <div class="form-group">
+        <label>Motion Type <span class="hint">e = ego-motion · g = general-motion</span></label>
+        <input type="text" id="motion-input" placeholder="e or g" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="form-group">
+        <label>User Prompt <span class="hint">Enter → next field</span></label>
+        <textarea id="prompt-input" rows="3" placeholder="describe the visual task or question..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Ground Truth <span class="hint">Enter → save clip</span></label>
+        <input type="text" id="gt-input" placeholder="correct answer">
+      </div>
+
+      <button id="save-btn">Save Clip</button>
+    </div>
+
+    <!-- Clips list -->
+    <div id="clips-section">
+      <div id="clips-header">
+        Clips saved for this video: <span id="clips-count">0</span>
+        <button id="undo-btn" title="Undo last clip (u)">undo last</button>
+      </div>
+      <div id="clips-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Jump modal -->
+<div id="jump-overlay">
+  <div id="jump-box">
+    <div id="jump-search"><input type="text" id="jump-input" placeholder="search filename or dataset…" autocomplete="off"></div>
+    <div id="jump-results"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ── State ──────────────────────────────────────────────
+const player = document.getElementById('player');
+let videos = [];
+let currentIndex = 0;
+let startTime = null;
+let endTime = null;
+
+// ── Helpers ────────────────────────────────────────────
+function fmt(s) {
+  if (!isFinite(s) || s == null) return '0:00.0';
+  const m = Math.floor(s / 60);
+  const sec = (s % 60).toFixed(1).padStart(4, '0');
+  return `${m}:${sec}`;
+}
+
+function fmtRange(s, e) {
+  if (s == null || e == null) return 'no clip marked';
+  return `${fmt(s)}  →  ${fmt(e)}  (${(e - s).toFixed(1)}s)`;
+}
+
+function showStatus(msg, isError = false) {
+  const el = document.getElementById('status-msg');
+  el.textContent = msg;
+  el.style.color = isError ? 'var(--red)' : 'var(--green)';
+  el.style.opacity = '1';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.opacity = '0'; }, 2500);
+}
+
+function inInput() {
+  const t = document.activeElement?.tagName;
+  return t === 'INPUT' || t === 'TEXTAREA';
+}
+
+// ── Video loading ──────────────────────────────────────
+async function loadVideos() {
+  const resp = await fetch('/api/videos');
+  videos = await resp.json();
+  document.getElementById('next-btn').disabled = false;
+  loadVideo(0);
+}
+
+function loadVideo(idx) {
+  if (idx < 0 || idx >= videos.length) return;
+  currentIndex = idx;
+  const v = videos[currentIndex];
+
+  // Reset clip markers
+  startTime = null;
+  endTime = null;
+  updateRangeUI();
+
+  // Update header
+  document.getElementById('progress-text').textContent =
+    `${currentIndex + 1} / ${videos.length}`;
+  document.getElementById('prev-btn').disabled = currentIndex === 0;
+  document.getElementById('next-btn').disabled = currentIndex === videos.length - 1;
+
+  // Update info panel
+  document.getElementById('info-dataset').textContent = v.dataset;
+  const fnEl = document.getElementById('info-filename');
+  fnEl.textContent = v.filename;
+  fnEl.title = v.path;
+  document.getElementById('info-progress').textContent =
+    `${currentIndex + 1} of ${videos.length} · ${v.clip_count} clip${v.clip_count !== 1 ? 's' : ''} saved`;
+
+  // Load video
+  player.src = `/api/video?path=${encodeURIComponent(v.path)}`;
+  document.getElementById('video-overlay').textContent = v.filename;
+  player.load();
+  player.play().catch(() => {});
+
+  // Load existing clips
+  loadClips();
+
+  // Clear form
+  resetForm(false);
+}
+
+// ── Timeline ───────────────────────────────────────────
+player.addEventListener('timeupdate', updateTimeline);
+player.addEventListener('loadedmetadata', () => {
+  document.getElementById('time-total').textContent = fmt(player.duration);
+  updateTimeline();
+});
+
+function updateTimeline() {
+  const t = player.currentTime;
+  const d = player.duration || 1;
+  const pct = (t / d) * 100;
+
+  document.getElementById('tl-played').style.width = pct + '%';
+  document.getElementById('tl-thumb').style.left = pct + '%';
+  document.getElementById('time-current').textContent = fmt(t);
+
+  // Clip highlight
+  if (startTime != null && endTime != null) {
+    const s = (startTime / d) * 100;
+    const e = (endTime / d) * 100;
+    const clip = document.getElementById('tl-clip');
+    clip.style.left = s + '%';
+    clip.style.width = (e - s) + '%';
+  }
+}
+
+// Timeline seek on click
+document.getElementById('timeline').addEventListener('click', (e) => {
+  if (!player.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  player.currentTime = frac * player.duration;
+});
+
+// ── Clip markers ───────────────────────────────────────
+function markStart() {
+  startTime = player.currentTime;
+  updateRangeUI();
+  showStatus(`In: ${fmt(startTime)}`);
+}
+
+function markEnd() {
+  if (startTime == null) {
+    showStatus('Mark in-point first (i)', true);
+    return;
+  }
+  endTime = player.currentTime;
+  if (endTime <= startTime) {
+    showStatus('Out must be after in-point', true);
+    endTime = null;
+    return;
+  }
+  updateRangeUI();
+  showStatus(`Out: ${fmt(endTime)} — fill in the form`);
+}
+
+function updateRangeUI() {
+  const d = player.duration || 1;
+
+  // Range display
+  const rd = document.getElementById('range-display');
+  if (startTime != null && endTime != null) {
+    rd.textContent = fmtRange(startTime, endTime);
+    rd.className = 'set';
+  } else if (startTime != null) {
+    rd.textContent = `In: ${fmt(startTime)} — mark out (o)`;
+    rd.className = '';
+  } else {
+    rd.textContent = '— press i then o while watching';
+    rd.className = '';
+  }
+
+  // Clip range text
+  document.getElementById('clip-range-text').textContent = fmtRange(startTime, endTime);
+
+  // Markers
+  const ms = document.getElementById('marker-s');
+  const me = document.getElementById('marker-e');
+  const tl = document.getElementById('tl-clip');
+
+  if (startTime != null) {
+    ms.style.display = 'block';
+    ms.style.left = (startTime / d * 100) + '%';
+  } else {
+    ms.style.display = 'none';
+  }
+  if (endTime != null) {
+    me.style.display = 'block';
+    me.style.left = (endTime / d * 100) + '%';
+  } else {
+    me.style.display = 'none';
+  }
+  if (startTime != null && endTime != null) {
+    tl.style.left = (startTime / d * 100) + '%';
+    tl.style.width = ((endTime - startTime) / d * 100) + '%';
+  } else {
+    tl.style.width = '0';
+  }
+}
+
+// ── Motion input ───────────────────────────────────────
+const motionInput = document.getElementById('motion-input');
+
+motionInput.addEventListener('keydown', (e) => {
+  if (e.key === '`') { e.preventDefault(); motionInput.blur(); return; }
+
+  // Single-key shortcuts when field is empty
+  if (!e.ctrlKey && !e.altKey && !e.metaKey && motionInput.value === '') {
+    if (e.key === 'e') {
+      e.preventDefault();
+      setMotion('ego-motion');
+      document.getElementById('prompt-input').focus();
+      return;
+    }
+    if (e.key === 'g') {
+      e.preventDefault();
+      setMotion('general-motion');
+      document.getElementById('prompt-input').focus();
+      return;
+    }
+  }
+
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (motionInput.value.trim()) document.getElementById('prompt-input').focus();
+  }
+});
+
+function setMotion(val) {
+  motionInput.value = val;
+  motionInput.className = val === 'ego-motion' ? 'ego' : 'gen';
+}
+
+// ── Prompt input ───────────────────────────────────────
+document.getElementById('prompt-input').addEventListener('keydown', (e) => {
+  if (e.key === '`') { e.preventDefault(); e.currentTarget.blur(); return; }
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    document.getElementById('gt-input').focus();
+  }
+});
+
+// ── GT input → save on Enter ───────────────────────────
+document.getElementById('gt-input').addEventListener('keydown', (e) => {
+  if (e.key === '`') { e.preventDefault(); e.currentTarget.blur(); return; }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    saveClip();
+  }
+});
+
+// ── Save clip ──────────────────────────────────────────
+document.getElementById('save-btn').addEventListener('click', saveClip);
+
+async function saveClip() {
+  const v = videos[currentIndex];
+  const motion = document.getElementById('motion-input').value.trim();
+  const prompt = document.getElementById('prompt-input').value.trim();
+  const gt = document.getElementById('gt-input').value.trim();
+
+  if (startTime == null || endTime == null) {
+    showStatus('Mark in/out points first (i / o)', true); return;
+  }
+  if (!['ego-motion', 'general-motion'].includes(motion)) {
+    showStatus('Motion type must be ego-motion or general-motion', true);
+    document.getElementById('motion-input').focus();
+    return;
+  }
+  if (!prompt) {
+    showStatus('User prompt is required', true);
+    document.getElementById('prompt-input').focus();
+    return;
+  }
+  if (!gt) {
+    showStatus('Ground truth is required', true);
+    document.getElementById('gt-input').focus();
+    return;
+  }
+
+  const cRange = `${startTime.toFixed(2)}-${endTime.toFixed(2)}`;
+  const payload = {
+    video_path: v.path,
+    c_range: cRange,
+    motion_type: motion,
+    user_prompt: prompt,
+    ground_truth: gt,
+    dataset: v.dataset,
+  };
+
+  try {
+    const resp = await fetch('/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await resp.json();
+    if (!resp.ok) { showStatus(data.error || 'Save failed', true); return; }
+
+    showStatus(`Clip saved! (${fmtRange(startTime, endTime)})`);
+    v.clip_count = (v.clip_count || 0) + 1;
+    document.getElementById('info-progress').textContent =
+      `${currentIndex + 1} of ${videos.length} · ${v.clip_count} clip${v.clip_count !== 1 ? 's' : ''} saved`;
+
+    // Keep markers, reset only form fields
+    resetForm(true);
+    loadClips();
+    // Focus motion for next clip on same video
+    document.getElementById('motion-input').focus();
+  } catch (err) {
+    showStatus('Network error: ' + err.message, true);
+  }
+}
+
+function resetForm(keepRange) {
+  if (!keepRange) {
+    startTime = null;
+    endTime = null;
+    updateRangeUI();
+  }
+  const m = document.getElementById('motion-input');
+  m.value = '';
+  m.className = '';
+  document.getElementById('prompt-input').value = '';
+  document.getElementById('gt-input').value = '';
+}
+
+// ── Load clips for current video ───────────────────────
+async function loadClips() {
+  const v = videos[currentIndex];
+  const resp = await fetch(`/api/annotations?video_path=${encodeURIComponent(v.path)}`);
+  const clips = await resp.json();
+
+  document.getElementById('clips-count').textContent = clips.length;
+  v.clip_count = clips.length;
+
+  const list = document.getElementById('clips-list');
+  if (clips.length === 0) {
+    list.innerHTML = '<div style="color:var(--dim);font-size:11px;padding:4px 0">No clips yet.</div>';
+    return;
+  }
+
+  list.innerHTML = clips.map((c, i) => {
+    const [s, e] = c.c_range.split('-').map(Number);
+    const motionClass = c.motion_type === 'ego-motion' ? 'clip-motion-ego' : 'clip-motion-gen';
+    const prompt = c.user_prompt.length > 80 ? c.user_prompt.slice(0, 80) + '…' : c.user_prompt;
+    const gt = c.ground_truth.length > 60 ? c.ground_truth.slice(0, 60) + '…' : c.ground_truth;
+    return `<div class="clip-card">
+      <span class="clip-range">${fmt(s)} → ${fmt(e)}</span>
+      <span class="${motionClass}" style="margin-left:8px">${c.motion_type}</span>
+      <div class="clip-prompt">${escHtml(prompt)}</div>
+      <div class="clip-gt">GT: ${escHtml(gt)}</div>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── Undo last clip ─────────────────────────────────────
+document.getElementById('undo-btn').addEventListener('click', undoLastClip);
+
+async function undoLastClip() {
+  const v = videos[currentIndex];
+  try {
+    const resp = await fetch('/api/delete_last', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ video_path: v.path }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) { showStatus(data.error || 'Undo failed', true); return; }
+    showStatus('Last clip removed');
+    loadClips();
+  } catch (err) {
+    showStatus('Network error', true);
+  }
+}
+
+// ── Jump modal ─────────────────────────────────────────
+let jumpFilteredVideos = [];
+let jumpActive = 0;
+
+document.getElementById('jump-btn').addEventListener('click', openJump);
+
+function openJump() {
+  document.getElementById('jump-overlay').classList.add('open');
+  const inp = document.getElementById('jump-input');
+  inp.value = '';
+  renderJump('');
+  setTimeout(() => inp.focus(), 50);
+}
+
+function closeJump() {
+  document.getElementById('jump-overlay').classList.remove('open');
+}
+
+document.getElementById('jump-overlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeJump();
+});
+
+document.getElementById('jump-input').addEventListener('input', (e) => {
+  renderJump(e.target.value);
+});
+
+document.getElementById('jump-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeJump(); return; }
+  if (e.key === 'ArrowDown') { e.preventDefault(); jumpActive = Math.min(jumpActive + 1, jumpFilteredVideos.length - 1); renderJump(null); }
+  if (e.key === 'ArrowUp')   { e.preventDefault(); jumpActive = Math.max(jumpActive - 1, 0); renderJump(null); }
+  if (e.key === 'Enter') {
+    if (jumpFilteredVideos.length > 0) {
+      const globalIdx = jumpFilteredVideos[jumpActive].globalIdx;
+      closeJump();
+      loadVideo(globalIdx);
+    }
+  }
+});
+
+function renderJump(query) {
+  const q = query !== null ? query.toLowerCase() : document.getElementById('jump-input').value.toLowerCase();
+  jumpFilteredVideos = videos
+    .map((v, i) => ({ ...v, globalIdx: i }))
+    .filter(v => v.filename.toLowerCase().includes(q) || v.dataset.toLowerCase().includes(q));
+
+  if (query !== null) jumpActive = 0;
+  jumpActive = Math.min(jumpActive, jumpFilteredVideos.length - 1);
+
+  const container = document.getElementById('jump-results');
+  container.innerHTML = jumpFilteredVideos.slice(0, 100).map((v, i) => {
+    const badgeClass = v.clip_count > 0 ? 'has-clips' : '';
+    const activeClass = i === jumpActive ? 'active' : '';
+    return `<div class="jump-item ${activeClass}" data-gidx="${v.globalIdx}">
+      <span>
+        <span class="ji-dataset">${v.dataset}</span>
+        <span class="ji-name">${escHtml(v.filename)}</span>
+      </span>
+      <span class="ji-badge ${badgeClass}">${v.clip_count} clip${v.clip_count !== 1 ? 's' : ''}</span>
+    </div>`;
+  }).join('');
+
+  container.querySelectorAll('.jump-item').forEach(el => {
+    el.addEventListener('click', () => {
+      closeJump();
+      loadVideo(parseInt(el.dataset.gidx));
+    });
+  });
+}
+
+// ── Global keyboard ────────────────────────────────────
+document.addEventListener('keydown', (e) => {
+  // Jump modal open
+  if (document.getElementById('jump-overlay').classList.contains('open')) return;
+
+  if (e.key === 'j' && !inInput()) { e.preventDefault(); openJump(); return; }
+  if (e.key === '`') { document.activeElement?.blur(); return; }
+
+  if (inInput()) return;
+
+  switch (e.key) {
+    case ' ':
+      e.preventDefault();
+      player.paused ? player.play() : player.pause();
+      break;
+    case 'ArrowLeft':
+      e.preventDefault();
+      player.currentTime = Math.max(0, player.currentTime - (e.shiftKey ? 30 : 5));
+      break;
+    case 'ArrowRight':
+      e.preventDefault();
+      player.currentTime = Math.min(player.duration || 0, player.currentTime + (e.shiftKey ? 30 : 5));
+      break;
+    case 'i':
+      markStart();
+      break;
+    case 'o':
+      markEnd();
+      break;
+    case 'n':
+      loadVideo(currentIndex + 1);
+      break;
+    case 'p':
+      loadVideo(currentIndex - 1);
+      break;
+    case 'u':
+      undoLastClip();
+      break;
+  }
+});
+
+// ── Nav buttons ────────────────────────────────────────
+document.getElementById('prev-btn').addEventListener('click', () => loadVideo(currentIndex - 1));
+document.getElementById('next-btn').addEventListener('click', () => loadVideo(currentIndex + 1));
+
+// ── Boot ───────────────────────────────────────────────
+loadVideos();
+</script>
+</body>
+</html>
